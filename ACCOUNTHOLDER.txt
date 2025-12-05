@@ -1,0 +1,99 @@
+CLASS ACCOUNTHOLDER
+
+BEGIN ACCOUNTHOLDER
+
+    CLASS FIELDS:
+        PRIVATE FirstName (String)
+        PRIVATE LastName (String)
+        PRIVATE DateofBirth (Date,String)
+
+    CONSTRUCTOR with PARAEMTERS
+    IMPORT: pFirstName(String), pLastName(String), pDateofbirth(Date,String)
+    EXPORT: none
+    ASSERTION: Create object with imported values
+    ALGORITHM:
+
+         CALL setFirstName(pFirstName)
+         CALL setLastName(pLastName)
+         CALL setDateofBirth(pDateofBirth)
+
+    Mutator: setFirstName(String)
+    IMPORT: pFirstName
+    EXPORT: Status
+    ASSERTION: Returned the valid FirstName
+    ALGORITHM: 
+          IF pFirstName IS null THEN
+             ERROR "FirstName can not be empty!"
+             RETURN False
+          ELSE IF pFirstName IS NOT STRING THEN
+             ERROR "Invalid Data type"
+             RETURN False
+          ELSE 
+             FirstName = pFirstName
+             RETURN TRUE
+
+          ENDIF
+
+    Mutator: setLastName(String)
+    IMPORT: pLastName
+    EXPORT: Status
+    ASSERTION: Returned the valid LastName
+    ALGORITHM: 
+          IF pLastName IS null THEN
+             ERROR "FirstName can not be empty!"
+             RETURN False
+          ELSE IF pLasttName IS NOT STRING THEN
+             ERROR "Invalid Data type"
+             RETURN False
+          ELSE 
+             LastName = pLastName
+             RETURN True
+
+
+          ENDIF
+
+    Mutator: VDateofBirth(Date/String)
+    IMPORT: pDateofBirth
+    EXPORT: Status
+    ASSERTION: Returned the valid FirstName
+    ALGORITHM: 
+          IF pDateofBirth IS null THEN
+             ERROR "FirstName can not be empty!"
+             RETURN False
+          ELSE IF pDateofBirth IS NOT Date OR String THEN 
+          /* for String I need to set the digit of 8
+             ERROR "Invalid Data type"
+             RETURN False
+             
+          ELSE 
+             DateofBirth = pDateofBirth
+             RETURN True
+
+          ENDIF
+
+    ACCESSOR: getFirstName
+    IMPORT: none
+    EXPORT: FirstName(String)
+    ASSERTION: Returned the FirstName
+    ALGORITHM:
+           RETURN FirstName
+    
+    ACCESSOR: getLastName
+    IMPORT: none
+    EXPORT: LastName(String)
+    ASSERTION: Returned the LastName
+    ALGORITHM:
+          RETURN LastName
+
+    ACCESSOR: getDateofBirth
+    IMPORT: none
+    EXPORT: DateofBirth(Date/String)
+    ASSERTION: Returned the DateofBirth
+    ALGORITHM:
+          RETURN DateofBirth
+
+    
+
+    
+    
+    
